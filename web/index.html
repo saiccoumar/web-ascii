@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ascii // converter</title>
+<link rel="preload" href="vendor/fonts/ShareTechMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23141414'/><rect x='4' y='4' width='8' height='8' fill='%23c8b89a'/></svg>">
+</head>
+<body>
+<div class="scan" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="brand"><span class="sq"></span>ASCII<span class="dim">//</span>CONVERTER <span class="ver">v3.0</span></div>
+  <div class="ticker" id="ticker">awaiting input</div>
+  <div class="meta" id="meta"><span>pre <b id="t-pre">--</b></span><span>model <b id="t-model">--</b></span><span>grid <b id="t-grid">--</b></span><span>dev <b id="t-dev">--</b></span></div>
+</header>
+
+<main class="layout">
+  <aside class="panel" id="panel">
+    <section>
+      <h2><i>01</i>source</h2>
+      <div class="row btns">
+        <button class="btn" id="open">open image</button>
+        <button class="btn" id="paste-hint" title="Ctrl+V pastes an image">paste</button>
+      </div>
+      <div class="samples" id="samples"></div>
+      <label class="field">max input
+        <select id="max"><option value="800">800 px</option><option value="1600" selected>1600 px</option><option value="2400">2400 px</option><option value="0">full</option></select>
+      </label>
+    </section>
+
+    <section>
+      <h2><i>02</i>algorithm</h2>
+      <ul class="menu" id="algos"></ul>
+    </section>
+
+    <section id="params">
+      <h2><i>03</i>parameters</h2>
+      <label class="slider">width <output id="factor-out"></output>
+        <input type="range" id="factor" min="0.4" max="6" step="0.1" value="2.5">
+      </label>
+      <div class="seg" data-for="ded" data-show="learned"><span>input</span>
+        <button data-v="false" title="Canny edge detection, drawn as line art">outlines</button>
+        <button data-v="true" title="the inverted greyscale photo, giving a shaded fill (ASCIIv2's &quot;disclude edges&quot;)">tones</button>
+      </div>
+      <label class="slider" data-show="canny" title="Canny low threshold">low <output id="low-out"></output>
+        <input type="range" id="low" min="0" max="255" step="1" value="0">
+      </label>
+      <label class="slider" data-show="canny" title="Canny high threshold">high <output id="high-out"></output>
+        <input type="range" id="high" min="1" max="255" step="1" value="50">
+      </label>
+      <div class="toggles">
+        <label class="tog" data-show="binarize" title="every pixel fully on or off, so faint edges become full strokes (binarize)"><input type="checkbox" id="binarize"><span>bold strokes</span></label>
+        <label class="tog" data-show="learned" title="run each tile through the autoencoder first, removing speckles"><input type="checkbox" id="ae"><span>denoise tiles</span></label>
+        <label class="tog" data-show="classical" title="classify HOG gradient features instead of raw pixels"><input type="checkbox" id="hog" checked><span>hog features</span></label>
+      </div>
+    </section>
+
+    <section>
+      <h2><i>04</i>output</h2>
+      <div class="toggles">
+        <label class="tog"><input type="checkbox" id="color"><span>colour</span></label>
+        <label class="tog"><input type="checkbox" id="paper"><span>paper</span></label>
+        <label class="tog"><input type="checkbox" id="overlay"><span>show source</span></label>
+      </div>
+    </section>
+
+    <section>
+      <h2><i>05</i>export</h2>
+      <div class="row btns export">
+        <button class="btn" id="copy" title="copy the ASCII text to the clipboard">copy</button>
+        <button class="btn" id="save-txt">.txt</button>
+        <button class="btn" id="save-png">.png</button>
+        <button class="btn" id="link" title="copy a link with these settings (not the image)">link</button>
+      </div>
+    </section>
+
+    <footer class="keys">
+      <span><kbd>1</kbd>-<kbd>0</kbd> algorithm</span><span><kbd>[</kbd><kbd>]</kbd> width</span>
+      <span><kbd>c</kbd> colour</span><span><kbd>p</kbd> paper</span><span><kbd>o</kbd> open</span>
+    </footer>
+  </aside>
+
+  <section class="stage" id="stage">
+    <div class="frame" id="frame">
+      <canvas id="out"></canvas>
+      <img id="overlay-img" alt="">
+    </div>
+    <div class="empty" id="empty">
+      <div class="drop-big">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <p class="t1">drop an image</p>
+        <p class="t2">or choose a sample · paste · <u id="empty-open">browse</u></p>
+      </div>
+    </div>
+
+    <div class="ref" id="ref" title="drop an image here, or click to browse">
+      <div class="ref-head"><span class="sq"></span>reference <span class="dim" id="ref-dim"></span><span class="ref-min" id="ref-min" title="collapse">[–]</span></div>
+      <div class="ref-body"><img id="ref-img" alt=""><span class="ref-hint">drop image</span></div>
+    </div>
+
+    <div class="loader" id="loader" hidden><div class="ld-label" id="ld-label"></div><div class="ld-bar"><i id="ld-fill"></i></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="dropveil" id="dropveil"><p>release to load</p></div>
+  </section>
+</main>
+
+<input type="file" id="file" accept="image/*" hidden>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

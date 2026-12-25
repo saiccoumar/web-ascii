@@ -1,0 +1,4 @@
+.venv/
+build/
+tests/out/
+__pycache__/

@@ -1,0 +1,46 @@
+{
+ "knn_raw": {
+  "acc": 0.9567,
+  "prototypes": 20000,
+  "bytes": 2240380,
+  "k": 5,
+  "dim": 100,
+  "n": 20000,
+  "format": "onnx"
+ },
+ "svm_raw": {
+  "acc": 0.937,
+  "bytes": 1804014,
+  "dim": 100,
+  "pairs": 4465,
+  "format": "onnx"
+ },
+ "rf_raw": {
+  "acc": 0.9712,
+  "trees": 40,
+  "max_depth": 18,
+  "bytes": 6456776
+ },
+ "knn_hog": {
+  "acc": 0.8462,
+  "prototypes": 20000,
+  "bytes": 4740384,
+  "k": 5,
+  "dim": 225,
+  "n": 20000,
+  "format": "onnx"
+ },
+ "svm_hog": {
+  "acc": 0.9493,
+  "bytes": 4036519,
+  "dim": 225,
+  "pairs": 4465,
+  "format": "onnx"
+ },
+ "rf_hog": {
+  "acc": 0.9722,
+  "trees": 40,
+  "max_depth": 18,
+  "bytes": 5447164
+ }
+}
