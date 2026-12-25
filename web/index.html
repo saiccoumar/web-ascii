@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Adds COOP/COEP headers on hosts that can't set them (GitHub Pages) so onnxruntime can use
+     threads. No-op when the server already sends them (tools/serve.py). Must load first. -->
+<script src="coi-serviceworker.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ascii // converter</title>
 <link rel="preload" href="vendor/fonts/ShareTechMono.woff2" as="font" type="font/woff2" crossorigin>

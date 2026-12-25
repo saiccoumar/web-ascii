@@ -6,12 +6,22 @@ conversion algorithms live. Everything runs on your machine: there's no server-s
 ## Run it
 
 ```bash
-python3 tools/serve.py        # http://localhost:8000
+python3 tools/serve.py        # all interfaces, port 8000; open http://localhost:8000
 ```
 
 `serve.py` is a static server that sends the COOP/COEP headers onnxruntime-web needs for
-multithreaded WASM. Any static host works. Without those headers, inference falls back to a
-single thread.
+multithreaded WASM. WebGPU and threads both need a secure context (`localhost` or HTTPS), so over
+plain `http://<lan-ip>` the app runs on a single CPU thread.
+
+## Deploy
+
+`.github/workflows/pages.yml` publishes `web/` to GitHub Pages on every push to `main`. One-time
+setup: repo Settings → Pages → Source: **GitHub Actions**.
+
+GitHub Pages can't send COOP/COEP headers, so `web/coi-serviceworker.js`
+([coi-serviceworker](https://github.com/gzuidhof/coi-serviceworker), MIT) adds them from a
+service worker. A visitor's first load reloads the page once; after that it's cross-origin isolated.
+It does nothing when the server already sends the headers.
 
 ## What's in it
 
