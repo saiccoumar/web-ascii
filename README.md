@@ -1,7 +1,10 @@
 # ascii-web
 
-A browser port of [ASCIIv2](../ASCIIv2). Drop in a photo, then switch between 12 of ASCIIv2's
-conversion algorithms live. Everything runs on your machine: there's no server-side inference.
+A browser port of [ASCIIv2](https://github.com/saiccoumar/deep_ascii_converter). Drop in a photo,
+then switch between 12 of ASCIIv2's conversion algorithms live. Everything runs on your machine:
+there's no server-side inference.
+
+**Live demo:** https://saiccoumar.github.io/web-ascii/ · **Paper:** [arXiv:2503.14375](https://arxiv.org/abs/2503.14375)
 
 ## Run it
 

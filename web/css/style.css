@@ -99,6 +99,10 @@ input[type=range]:hover::-moz-range-thumb { background: var(--gold); }
 [data-hidden] { display: none !important; }
 
 .keys { padding: 14px 16px 0; border-top: 1px solid var(--line2); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 10px; color: var(--fg3); }
+.keys .refs { flex-basis: 100%; display: flex; gap: 12px; margin-top: 4px; }
+.keys .refs a { color: var(--gold); text-decoration: none; letter-spacing: .1em; }
+.keys .refs a::before { content: "> "; color: var(--fg3); }
+.keys .refs a:hover { color: var(--fg); }
 kbd { font: inherit; border: 1px solid var(--line); padding: 0 4px; color: var(--fg2); }
 
 /* stage */
